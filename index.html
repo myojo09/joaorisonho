@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Simples</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            background-color: #f2f2f2;
+        }
+        .login-container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input {
+            display: block;
+            width: 250px;
+            margin: 10px 0;
+            padding: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        p {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <input type="email" id="email" placeholder="Digite seu email">
+        <input type="password" id="password" placeholder="Digite sua senha">
+        <button onclick="encontrarUsuario()">Entrar</button>
+        <p id="mensagem"></p>
+    </div>
+
+    <script>
+        // Array de usuários
+        const pessoas = [
+          { nome: "Ana Souza", idade: 28, email: "ana.souza@email.com", senha: "1234", cidade: "Fortaleza", profissao: "Designer" },
+          { nome: "Carlos Lima", idade: 35, email: "carlos.lima@email.com", senha: "1234", cidade: "São Paulo", profissao: "Engenheiro" },
+          { nome: "Mariana Alves", idade: 22, email: "mariana.alves@email.com", senha: "1234", cidade: "Recife", profissao: "Estudante" },
+          { nome: "João Pereira", idade: 40, email: "joao.pereira@email.com", senha: "1234", cidade: "Curitiba", profissao: "Advogado" },
+          { nome: "Fernanda Rocha", idade: 31, email: "fernanda.rocha@email.com", senha: "1234", cidade: "Salvador", profissao: "Médica" },
+          { nome: "Lucas Martins", idade: 27, email: "lucas.martins@email.com", senha: "1234", cidade: "Belo Horizonte", profissao: "Programador" },
+          { nome: "Juliana Castro", idade: 29, email: "juliana.castro@email.com", senha: "1234", cidade: "Porto Alegre", profissao: "Arquiteta" },
+          { nome: "Rafael Gomes", idade: 33, email: "rafael.gomes@email.com", senha: "1234", cidade: "Brasília", profissao: "Analista" },
+          { nome: "Patrícia Nunes", idade: 26, email: "patricia.nunes@email.com", senha: "1234", cidade: "Natal", profissao: "Enfermeira" },
+          { nome: "Eduardo Teixeira", idade: 38, email: "eduardo.teixeira@email.com", senha: "1234", cidade: "Manaus", profissao: "Administrador" }
+        ];
+
+        // Função de login
+        function encontrarUsuario() {
+            const email = document.querySelector("#email").value;
+            const password = document.querySelector("#password").value;
+            const mensagem = document.querySelector("#mensagem");
+
+            // Busca usuário
+            const usuario = pessoas.find(p => p.email === email && p.senha === password);
+
+            if (!usuario) {
+                mensagem.textContent = "Usuário não encontrado";
+                return;
+            }
+
+            // Redireciona para Google
+            window.location.href = "https://www.google.com";
+        }
+    </script>
+</body>
+</html>
